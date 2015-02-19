@@ -26,12 +26,19 @@
 
 ## Server-Transport
 
-**Sample Server**
+**Sample Server (RFX only)**
 - In FreeRDP source code directory: ```cd server/Sample```
 - run ```WLOG_LEVEL=DEBUG ./sfreerdp-server```
+- note the listening unix domain socket (output ```Listening on socket /tmp/tfreerdp-server.0 ```)
+- test connection to the unix socket using ```xfreerdp /rfx /v:/tmp/tfreerdp-server.0```
+- test connection to the sample server remotely using windows 7/8/rt mstsc and xfreerdp clients
 
-
-***
+**Shadow Server**
+- enable xdmcp on your linux server's display manager
+- use the virtual X11 server Xephyr to open a connection to your local display manager:
+- ```Xephyr -screen 1024x768x32 -query localhost :99```
+- log in with some test user, open a terminal, ```cd server/shadow``` and run ```WLOG_LEVEL=DEBUG ./freerdp-shadow -auth```
+- on your real desktop (not inside the Xephyr window) ```cd client/X11``` and try if you can open 10 concurrent xfreerdp sessions to the shadow server: ```for i in `seq 1 10`; do ./xfreerdp /v:realipaddress /cert-ignore & done``` (don't use localhost or 127.0.0.1)
 
 
 # Virtual Channels
