@@ -20,9 +20,9 @@
 - connect using the command ```xfreerdp /v:servername +auto-reconnect```
 - in the session open Sysinternal's TCPView, right-click the corrct connection and select "Close Connection"
 - verify that xfreerdp prints the message "Network disconnect", "Attempting reconnect (1 of 20)"
-- in TCPView verify that the you got a new tcp connection (e.g. by comparing the remote port or the amount of packets)
+- in TCPView verify that the you really got a new tcp connection (e.g. by comparing the remote port or the packet counter)
 - ideally you should not even notice the disconnect/reconnect inside the xfreerdp session
-
+- now try the same test but terminate the socket on the client side: run ```sudo tcpkill port 3389``` wait some seconds until xfreerdp tries to reconnect and then ctrl-c the tcpkill command.
 
 ## Server-Transport
 
