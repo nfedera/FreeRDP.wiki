@@ -26,6 +26,11 @@
 
 ## Server-Transport
 
+**Sample Server**
+- In FreeRDP source code directory: ```cd server/Sample```
+- run ```WLOG_LEVEL=DEBUG ./sfreerdp-server```
+
+
 ***
 
 
