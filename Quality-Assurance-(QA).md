@@ -39,6 +39,6 @@
 - ```Xephyr -screen 1024x768x32 -query localhost :99```
 - log in with some test user, open a terminal, ```cd server/shadow``` and run ```WLOG_LEVEL=DEBUG ./freerdp-shadow -auth```
 - on your real desktop (not inside the Xephyr window) ```cd client/X11``` and try if you can open 10 concurrent xfreerdp sessions to the shadow server: ```for i in `seq 1 10`; do ./xfreerdp /v:realipaddress /cert-ignore & done``` (don't use localhost or 127.0.0.1)
-
+- test connecting to the shadow server using Microsoft's Android, Mac OSX, iOS, Windows CE/RT/XP/Vista/7/8 clients
 
 # Virtual Channels
