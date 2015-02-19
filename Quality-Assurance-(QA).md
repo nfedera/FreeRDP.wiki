@@ -14,6 +14,7 @@
 - connect using the command ```xfreerdp /v:servername ``` and don't specify any other options, especially not the /sec:xxx option.
 - verify that xfreerdp prints out messages confirming that nego was retried
 - on the server, immediately after the connection, use tcpview or netstat to verify that the amount of established tcp connections on 3389 equals the amount of connected rdp clients.
+- on the client do the same, e.g. using the command ```lsof -i :3389```
 
 **Automatic Reconnection**
 - connect using the command ```xfreerdp /v:servername +auto-reconnect```
