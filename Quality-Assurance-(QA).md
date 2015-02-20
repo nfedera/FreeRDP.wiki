@@ -27,7 +27,8 @@
 4. xfreerdp should terminate with the message "Network disconnect" within a few seconds
 5. restart this test but this time continue clicking inside the xfreerdp window immediately after pulling the network cable (freerdp should try to send data to the server)
 - xfreerdp should terminate with the message "Network disconnect" within a few seconds
-6. now do the same tests again but instead of pulling the network cable set a firewall rule: ```iptables -A INPUT -p tcp --source-port 3389 -j DROP; iptables -A OUTPUT -p tcp --destination-port 3389 -j DROP;``` (you can clear the tables again using ```iptables -D INPUT x ; iptables -D OUTPUT y;``` x, y are the rule numbers, see ```iptables --line-numbers -L```)
+6. Note: depending on the kernel version the following test might not succeed
+7. Do the same tests again but instead of pulling the network cable set a firewall rule: ```iptables -A INPUT -p tcp --source-port 3389 -j DROP; iptables -A OUTPUT -p tcp --destination-port 3389 -j DROP;``` (you can clear the tables again using ```iptables -D INPUT x ; iptables -D OUTPUT y;``` x, y are the rule numbers, see ```iptables --line-numbers -L```)
 
 
 **Automatic Reconnection [TSTCLTAC]**
