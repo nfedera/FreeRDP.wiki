@@ -5,8 +5,10 @@
 ## Client-Transport
 
 **TS Gateway Tests [TSTCLTTSG]**
+
 1. @awakecoding - please fill in the blanks
 2. thanks
+
 
 **Verify that freerdp closes sockets from nego attempts [TSTCLTNEG]**
 
@@ -15,6 +17,7 @@
 3. verify that xfreerdp prints out messages confirming that nego was retried
 4. on the server, immediately after the connection, use tcpview or netstat to verify that the amount of established tcp connections on 3389 equals the amount of connected rdp clients.
 5. on the client do the same, e.g. using the command ```lsof -i :3389```
+
 
 **Detect Network Failures [TSTCLTNF]**
 
@@ -26,6 +29,7 @@
 - xfreerdp should terminate with the message "Network disconnect" within a few seconds
 6. now do the same tests again but instead of pulling the network cable set a firewall rule: ```iptables -A INPUT -p tcp --source-port 3389 -j DROP; iptables -A OUTPUT -p tcp --destination-port 3389 -j DROP;``` (you can clear the tables again using ```iptables -D INPUT x ; iptables -D OUTPUT y;``` x, y are the rule numbers, see ```iptables --line-numbers -L```)
 
+
 **Automatic Reconnection [TSTCLTAC]**
 
 1. connect using the command ```xfreerdp /v:servername +auto-reconnect```
@@ -35,6 +39,8 @@
 5. ideally you should not even notice the disconnect/reconnect inside the xfreerdp session
 6. now try the same test but terminate the socket on the client side: run ```sudo tcpkill port 3389``` wait some seconds until xfreerdp tries to reconnect and then ctrl-c the tcpkill command.
 7. test automatic reconnection under the network failure scenarios of test [TSTCLTNF]
+
+
 
 ## Server-Transport
 
@@ -46,6 +52,7 @@
 4. test connection to the unix socket using ```xfreerdp /rfx /v:/tmp/tfreerdp-server.0```
 5. test connection to the sample server remotely using windows 7/8/rt mstsc and xfreerdp clients
 
+
 **Shadow Server [TSTSRVSHD]**
 
 1. enable xdmcp on your linux server's display manager
@@ -54,6 +61,8 @@
 4. log in with some test user, open a terminal, ```cd server/shadow``` and run ```WLOG_LEVEL=DEBUG ./freerdp-shadow -auth```
 5. on your real desktop (not inside the Xephyr window) ```cd client/X11``` and try if you can open 10 concurrent xfreerdp sessions to the shadow server: ```for i in `seq 1 10`; do ./xfreerdp /v:realipaddress /cert-ignore & done``` (don't use localhost or 127.0.0.1)
 6. test connecting to the shadow server using Microsoft's Android, Mac OSX, iOS, Windows CE/RT/XP/Vista/7/8 clients
+
+
 
 # Virtual Channels
 
