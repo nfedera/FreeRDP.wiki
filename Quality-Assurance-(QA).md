@@ -97,6 +97,14 @@
 - Channel name: AUDIO_INPUT
 - Specification: [MS-RDPEAI](https://msdn.microsoft.com/en-us/library/dd342521.aspx)
 
+## Video Redirection
+- Channel name: TSMF
+- Specification: [MS-RDPEV](https://msdn.microsoft.com/en-us/library/dd342975.aspx)
+
+## Remote Programs
+- Channel name: rail
+- Specification: [MS-RDPERP](https://msdn.microsoft.com/en-us/library/cc242568.aspx)
+
 ## Multitouch Input
 - Channel name: Microsoft::Windows::RDS::Input
 - Specification: [MS-RDPEI](https://msdn.microsoft.com/en-us/library/hh537191.aspx)
@@ -113,15 +121,15 @@
 - Channel name: Echo
 - Specification: [MS-RDPEDYC](https://msdn.microsoft.com/en-us/library/cc241215.aspx)
 
+## USB Devices
+- Channel name: URBDRC
+- Specification: [MS-RDPEUSB](https://msdn.microsoft.com/en-us/library/ff635589.aspx)
+
 ## Multiparty
 - Channel name: encomsp
 - Specification: [MS-RDPEMC](https://msdn.microsoft.com/en-us/library/cc242017.aspx)
 
-## Remote Programs
-- Channel name: rail
-- Specification: [MS-RDPERP](https://msdn.microsoft.com/en-us/library/cc242568.aspx)
-
 ## Remote Assistance Protocol
-- Channel name:
+- Channel name: Multiple: "RC_CTL", "70", "71", ".", "1000.", "RA_FX" 
 - Specification: [MS-RA](https://msdn.microsoft.com/en-us/library/cc240013.aspx)
 
