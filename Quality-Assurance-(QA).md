@@ -118,7 +118,10 @@
 - Specification: [MS-RDPEMC](https://msdn.microsoft.com/en-us/library/cc242017.aspx)
 
 ## Remote Programs
-- Channel Name: rail
+- Channel name: rail
 - Specification: [MS-RDPERP](https://msdn.microsoft.com/en-us/library/cc242568.aspx)
 
-## 
+## Remote Assistance Protocol
+- Channel name:
+- Specification: [MS-RA](https://msdn.microsoft.com/en-us/library/cc240013.aspx)
+
