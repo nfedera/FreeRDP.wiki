@@ -66,34 +66,59 @@
 
 # Virtual Channels
 
-## Audio Input
-- Channel name: AUDIO_INPUT
-- Specifications:  [MS-RDPEAI](https://msdn.microsoft.com/en-us/library/dd342521.aspx)
+## File System
+- Channel name: RDPDR
+- Specification: [MS-RDPEFS](https://msdn.microsoft.com/en-us/library/cc241305.aspx)
+
+## Smartcard
+- Channel name: RDPDR
+- Specification: [MS-RDPEFS](https://msdn.microsoft.com/en-us/library/cc241305.aspx)
+- Specification: [MS-RDPESC](https://msdn.microsoft.com/en-us/library/cc242596.aspx)
+
+## Printer
+- Channel name: RDPDR
+- Specification: [MS-RDPEFS](https://msdn.microsoft.com/en-us/library/cc241305.aspx)
+- Specification: [MS-RDPEPC](https://msdn.microsoft.com/en-us/library/cc242116.aspx)
+
+## Serial and Parallel Port
+- Channel name: RDPDR
+- Specification: [MS-RDPEFS](https://msdn.microsoft.com/en-us/library/cc241305.aspx)
+- Specification: [MS-RDPESP](https://msdn.microsoft.com/en-us/library/cc242856.aspx)
 
 ## Clipboard
 - Channel name: CLIPRDR
-- Specifications:  [MS-RDPECLIP](https://msdn.microsoft.com/en-us/library/cc241066.aspx)
+- Specification: [MS-RDPECLIP](https://msdn.microsoft.com/en-us/library/cc241066.aspx)
+
+## Audio Output
+- Channel name: RDPSND
+- Specification: [MS-RDPEA](https://msdn.microsoft.com/en-us/library/cc240933.aspx)
+
+## Audio Input
+- Channel name: AUDIO_INPUT
+- Specification: [MS-RDPEAI](https://msdn.microsoft.com/en-us/library/dd342521.aspx)
 
 ## Multitouch Input
 - Channel name: Microsoft::Windows::RDS::Input
-- Specifications:  [MS-RDPEI](https://msdn.microsoft.com/en-us/library/hh537191.aspx)
+- Specification: [MS-RDPEI](https://msdn.microsoft.com/en-us/library/hh537191.aspx)
 
 ## Graphics Pipeline
 - Channel name: Microsoft::Windows::RDS::Graphics
-- Specifications:  [MS-RDPEGFX](https://msdn.microsoft.com/en-us/library/hh554846.aspx)
+- Specification: [MS-RDPEGFX](https://msdn.microsoft.com/en-us/library/hh554846.aspx)
 
 ## Display Update
 - Channel name: Microsoft::Windows::RDS::DisplayControl
 - Specifications: [MS-RDPEDISP](https://msdn.microsoft.com/en-us/library/dn366738.aspx)
 
-## File System
-- Channel name: RDPDR
-- Specifications: [MS-RDPEFS](https://msdn.microsoft.com/en-us/library/cc241305.aspx)
-
 ## Echo Extension
 - Channel name: Echo
-- Specifications: [MS-RDPEDYC](https://msdn.microsoft.com/en-us/library/cc241215.aspx)
+- Specification: [MS-RDPEDYC](https://msdn.microsoft.com/en-us/library/cc241215.aspx)
 
 ## Multiparty
 - Channel name: encomsp
-- Specifications: [MS-RDPEMC](https://msdn.microsoft.com/en-us/library/cc242017.aspx)
+- Specification: [MS-RDPEMC](https://msdn.microsoft.com/en-us/library/cc242017.aspx)
+
+## Remote Programs
+- Channel Name: rail
+- Specification: [MS-RDPERP](https://msdn.microsoft.com/en-us/library/cc242568.aspx)
+
+## 
