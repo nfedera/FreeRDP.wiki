@@ -4,11 +4,11 @@
 
 ## Client-Transport
 
-**TS Gateway Tests**
+**TS Gateway Tests [TSTCLTTSG]**
 - @awakecoding - please fill in the blanks
 - thanks
 
-**Verify that freerdp closes sockets from nego attempts**
+**Verify that freerdp closes sockets from nego attempts [TSTCLTNEG]**
 
 1. Prepare a server that enforces RDP-security by setting Security Layer to "RDP", not "Negoatiate" and not "SSL(TLS1.0)". Depending on the OS this can be done via Group Policy, Remote Desktop Session Host configuration or by editing the registry.
 2. connect using the command ```xfreerdp /v:servername ``` and don't specify any other options, especially not the /sec:xxx option.
@@ -16,7 +16,7 @@
 4. on the server, immediately after the connection, use tcpview or netstat to verify that the amount of established tcp connections on 3389 equals the amount of connected rdp clients.
 5. on the client do the same, e.g. using the command ```lsof -i :3389```
 
-**Detect Network Failures [TSTNF]**
+**Detect Network Failures [TSTCLTNF]**
 
 1. connect to a remote server in windowed mode without auto-reconnect: ```xfreerdp /v:servername -auto-reconnect /size:640x480```
 2. make sure that the xfreerdp window is not focused and the mouse pointer is outside the window (freerdp should not generate any input that is sent to the server)
@@ -25,7 +25,7 @@
 5. restart this test but this time continue clicking inside the xfreerdp window immediately after pulling the network cable (freerdp should try to send data to the server)
 - xfreerdp should terminate with the message "Network disconnect" within a few seconds
 
-**Automatic Reconnection [TSTAC]**
+**Automatic Reconnection [TSTCLTAC]**
 
 1. connect using the command ```xfreerdp /v:servername +auto-reconnect```
 2. in the session open Sysinternal's TCPView, right-click the corrct connection and select "Close Connection"
