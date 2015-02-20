@@ -2,7 +2,7 @@
 
 ## Transport
 
-## Client-Transport
+### Client-Transport
 
 **TS Gateway Tests [TSTCLTTSG]**
 
@@ -41,9 +41,9 @@
 6. now try the same test but terminate the socket on the client side: run ```sudo tcpkill port 3389``` wait some seconds until xfreerdp tries to reconnect and then ctrl-c the tcpkill command.
 7. test automatic reconnection under the network failure scenarios of test [TSTCLTNF]
 
+***
 
-
-## Server-Transport
+### Server-Transport
 
 **Sample Server (RFX only) [TSTSRVSMP]**
 
@@ -64,6 +64,20 @@
 6. test connecting to the shadow server using Microsoft's Android, Mac OSX, iOS, Windows CE/RT/XP/Vista/7/8 clients
 
 
-
 # Virtual Channels
 
+## Audio Input ("AUDIO_INPUT", MS-RDPEAI)
+
+## Clipboard ("CLIPRDR", MS-RDPECLIP)
+
+## Multitouch Input ("Microsoft::Windows::RDS::Input", MS-RDPEI)
+
+## Graphics Pipeline ("Microsoft::Windows::RDS::Graphics", MS-RDPEGFX)
+
+## Display Update ("Microsoft::Windows::RDS::DisplayControl", MS-RDPEDISP)
+
+## File System ("RDPDR", MS-RDPEFS)
+
+## Echo Extension ("Echo", MS-RDPEDYC)
+
+## Multiparty ("encomsp", MS-RDPEMC)
