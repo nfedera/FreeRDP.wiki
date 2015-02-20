@@ -16,6 +16,18 @@
 - on the server, immediately after the connection, use tcpview or netstat to verify that the amount of established tcp connections on 3389 equals the amount of connected rdp clients.
 - on the client do the same, e.g. using the command ```lsof -i :3389```
 
+**Detect Network Failures**
+
+**Test NF1**
+- connect to a remote server in windowed mode without auto-reconnect: ```xfreerdp /v:servername -auto-reconnect /size:640x480```
+- make sure that the xfreerdp window is not focused and the mouse pointer is outside the window (freerdp should not generate any input that is sent to the server)
+- pull the network cable on the client machine and wait
+- xfreerdp should terminate with the message "Network disconnect" within a few seconds
+
+**Test NF2**
+- like NF1 but this time continue clicking inside the xfreerdp window immediately after pulling the network cable (freerdp should try to send data to the server)
+- xfreerdp should terminate with the message "Network disconnect" within a few seconds
+
 **Automatic Reconnection**
 - connect using the command ```xfreerdp /v:servername +auto-reconnect```
 - in the session open Sysinternal's TCPView, right-click the corrct connection and select "Close Connection"
