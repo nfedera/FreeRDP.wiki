@@ -26,6 +26,7 @@
 - xfreerdp should terminate with the message "Network disconnect" within a few seconds
 
 **Automatic Reconnection [TSTAC]**
+
 1. connect using the command ```xfreerdp /v:servername +auto-reconnect```
 2. in the session open Sysinternal's TCPView, right-click the corrct connection and select "Close Connection"
 3. verify that xfreerdp prints the message "Network disconnect", "Attempting reconnect (1 of 20)"
@@ -35,19 +36,22 @@
 
 ## Server-Transport
 
-**Sample Server (RFX only)**
-- In FreeRDP source code directory: ```cd server/Sample```
-- run ```WLOG_LEVEL=DEBUG ./sfreerdp-server```
-- note the listening unix domain socket (output ```Listening on socket /tmp/tfreerdp-server.0 ```)
-- test connection to the unix socket using ```xfreerdp /rfx /v:/tmp/tfreerdp-server.0```
-- test connection to the sample server remotely using windows 7/8/rt mstsc and xfreerdp clients
+**Sample Server (RFX only) [TSTSRVSMP]**
 
-**Shadow Server**
-- enable xdmcp on your linux server's display manager
-- use the virtual X11 server Xephyr to open a connection to your local display manager:
-- ```Xephyr -screen 1024x768x32 -query localhost :99```
-- log in with some test user, open a terminal, ```cd server/shadow``` and run ```WLOG_LEVEL=DEBUG ./freerdp-shadow -auth```
-- on your real desktop (not inside the Xephyr window) ```cd client/X11``` and try if you can open 10 concurrent xfreerdp sessions to the shadow server: ```for i in `seq 1 10`; do ./xfreerdp /v:realipaddress /cert-ignore & done``` (don't use localhost or 127.0.0.1)
-- test connecting to the shadow server using Microsoft's Android, Mac OSX, iOS, Windows CE/RT/XP/Vista/7/8 clients
+1. In FreeRDP source code directory: ```cd server/Sample```
+2. run ```WLOG_LEVEL=DEBUG ./sfreerdp-server```
+3. note the listening unix domain socket (output ```Listening on socket /tmp/tfreerdp-server.0 ```)
+4. test connection to the unix socket using ```xfreerdp /rfx /v:/tmp/tfreerdp-server.0```
+5. test connection to the sample server remotely using windows 7/8/rt mstsc and xfreerdp clients
+
+**Shadow Server [TSTSRVSHD]**
+
+1. enable xdmcp on your linux server's display manager
+2. use the virtual X11 server Xephyr to open a connection to your local display manager:
+3. ```Xephyr -screen 1024x768x32 -query localhost :99```
+4. log in with some test user, open a terminal, ```cd server/shadow``` and run ```WLOG_LEVEL=DEBUG ./freerdp-shadow -auth```
+5. on your real desktop (not inside the Xephyr window) ```cd client/X11``` and try if you can open 10 concurrent xfreerdp sessions to the shadow server: ```for i in `seq 1 10`; do ./xfreerdp /v:realipaddress /cert-ignore & done``` (don't use localhost or 127.0.0.1)
+6. test connecting to the shadow server using Microsoft's Android, Mac OSX, iOS, Windows CE/RT/XP/Vista/7/8 clients
 
 # Virtual Channels
+
