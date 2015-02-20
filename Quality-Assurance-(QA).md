@@ -9,6 +9,7 @@
 - thanks
 
 **Verify that freerdp closes sockets from nego attempts**
+
 1. Prepare a server that enforces RDP-security by setting Security Layer to "RDP", not "Negoatiate" and not "SSL(TLS1.0)". Depending on the OS this can be done via Group Policy, Remote Desktop Session Host configuration or by editing the registry.
 2. connect using the command ```xfreerdp /v:servername ``` and don't specify any other options, especially not the /sec:xxx option.
 3. verify that xfreerdp prints out messages confirming that nego was retried
