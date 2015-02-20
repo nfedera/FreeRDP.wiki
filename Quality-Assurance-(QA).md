@@ -9,32 +9,28 @@
 - thanks
 
 **Verify that freerdp closes sockets from nego attempts**
-- past issue: https://github.com/FreeRDP/FreeRDP/issues/2381
-- Prepare a server that enforces RDP-security by setting Security Layer to "RDP", not "Negoatiate" and not "SSL(TLS1.0)". Depending on the OS this can be done via Group Policy, Remote Desktop Session Host configuration or by editing the registry.
-- connect using the command ```xfreerdp /v:servername ``` and don't specify any other options, especially not the /sec:xxx option.
-- verify that xfreerdp prints out messages confirming that nego was retried
-- on the server, immediately after the connection, use tcpview or netstat to verify that the amount of established tcp connections on 3389 equals the amount of connected rdp clients.
-- on the client do the same, e.g. using the command ```lsof -i :3389```
+1. Prepare a server that enforces RDP-security by setting Security Layer to "RDP", not "Negoatiate" and not "SSL(TLS1.0)". Depending on the OS this can be done via Group Policy, Remote Desktop Session Host configuration or by editing the registry.
+2. connect using the command ```xfreerdp /v:servername ``` and don't specify any other options, especially not the /sec:xxx option.
+3. verify that xfreerdp prints out messages confirming that nego was retried
+4. on the server, immediately after the connection, use tcpview or netstat to verify that the amount of established tcp connections on 3389 equals the amount of connected rdp clients.
+5. on the client do the same, e.g. using the command ```lsof -i :3389```
 
-**Detect Network Failures**
+**Detect Network Failures [TSTNF]**
 
-**Test NF1**
-- connect to a remote server in windowed mode without auto-reconnect: ```xfreerdp /v:servername -auto-reconnect /size:640x480```
-- make sure that the xfreerdp window is not focused and the mouse pointer is outside the window (freerdp should not generate any input that is sent to the server)
-- pull the network cable on the client machine and wait
+1. connect to a remote server in windowed mode without auto-reconnect: ```xfreerdp /v:servername -auto-reconnect /size:640x480```
+2. make sure that the xfreerdp window is not focused and the mouse pointer is outside the window (freerdp should not generate any input that is sent to the server)
+3. pull the network cable on the client machine and wait
+4. xfreerdp should terminate with the message "Network disconnect" within a few seconds
+5. restart this test but this time continue clicking inside the xfreerdp window immediately after pulling the network cable (freerdp should try to send data to the server)
 - xfreerdp should terminate with the message "Network disconnect" within a few seconds
 
-**Test NF2**
-- like NF1 but this time continue clicking inside the xfreerdp window immediately after pulling the network cable (freerdp should try to send data to the server)
-- xfreerdp should terminate with the message "Network disconnect" within a few seconds
-
-**Automatic Reconnection**
-- connect using the command ```xfreerdp /v:servername +auto-reconnect```
-- in the session open Sysinternal's TCPView, right-click the corrct connection and select "Close Connection"
-- verify that xfreerdp prints the message "Network disconnect", "Attempting reconnect (1 of 20)"
-- in TCPView verify that the you really got a new tcp connection (e.g. by comparing the remote port or the packet counter)
-- ideally you should not even notice the disconnect/reconnect inside the xfreerdp session
-- now try the same test but terminate the socket on the client side: run ```sudo tcpkill port 3389``` wait some seconds until xfreerdp tries to reconnect and then ctrl-c the tcpkill command.
+**Automatic Reconnection [TSTAC]**
+1. connect using the command ```xfreerdp /v:servername +auto-reconnect```
+2. in the session open Sysinternal's TCPView, right-click the corrct connection and select "Close Connection"
+3. verify that xfreerdp prints the message "Network disconnect", "Attempting reconnect (1 of 20)"
+4. in TCPView verify that the you really got a new tcp connection (e.g. by comparing the remote port or the packet counter)
+5. ideally you should not even notice the disconnect/reconnect inside the xfreerdp session
+6. now try the same test but terminate the socket on the client side: run ```sudo tcpkill port 3389``` wait some seconds until xfreerdp tries to reconnect and then ctrl-c the tcpkill command.
 
 ## Server-Transport
 
