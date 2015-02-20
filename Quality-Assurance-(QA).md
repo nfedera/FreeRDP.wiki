@@ -66,18 +66,34 @@
 
 # Virtual Channels
 
-## Audio Input ("AUDIO_INPUT", MS-RDPEAI)
+## Audio Input
+- Channel name: AUDIO_INPUT
+- Specifications:  [MS-RDPEAI](https://msdn.microsoft.com/en-us/library/dd342521.aspx)
 
-## Clipboard ("CLIPRDR", MS-RDPECLIP)
+## Clipboard
+- Channel name: CLIPRDR
+- Specifications:  [MS-RDPECLIP](https://msdn.microsoft.com/en-us/library/cc241066.aspx)
 
-## Multitouch Input ("Microsoft::Windows::RDS::Input", MS-RDPEI)
+## Multitouch Input
+- Channel name: Microsoft::Windows::RDS::Input
+- Specifications:  [MS-RDPEI](https://msdn.microsoft.com/en-us/library/hh537191.aspx)
 
-## Graphics Pipeline ("Microsoft::Windows::RDS::Graphics", MS-RDPEGFX)
+## Graphics Pipeline
+- Channel name: Microsoft::Windows::RDS::Graphics
+- Specifications:  [MS-RDPEGFX](https://msdn.microsoft.com/en-us/library/hh554846.aspx)
 
-## Display Update ("Microsoft::Windows::RDS::DisplayControl", MS-RDPEDISP)
+## Display Update
+- Channel name: Microsoft::Windows::RDS::DisplayControl
+- Specifications: [MS-RDPEDISP](https://msdn.microsoft.com/en-us/library/dn366738.aspx)
 
-## File System ("RDPDR", MS-RDPEFS)
+## File System
+- Channel name: RDPDR
+- Specifications: [MS-RDPEFS](https://msdn.microsoft.com/en-us/library/cc241305.aspx)
 
-## Echo Extension ("Echo", MS-RDPEDYC)
+## Echo Extension
+- Channel name: Echo
+- Specifications: [MS-RDPEDYC](https://msdn.microsoft.com/en-us/library/cc241215.aspx)
 
-## Multiparty ("encomsp", MS-RDPEMC)
+## Multiparty
+- Channel name: encomsp
+- Specifications: [MS-RDPEMC](https://msdn.microsoft.com/en-us/library/cc242017.aspx)
